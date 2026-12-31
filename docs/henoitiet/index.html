@@ -1,0 +1,213 @@
+<div class="sketchfab-embed-wrapper"> <iframe title="Endocrine System(Decimated)" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/de2ac12a709a447c9e8fa52d32029de2/embed"> </iframe> <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;"> <a href="https://sketchfab.com/3d-models/endocrine-systemdecimated-de2ac12a709a447c9e8fa52d32029de2" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> Endocrine System(Decimated) </a> by <a href="https://sketchfab.com/saanatomy" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> SA Anatomy </a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a></p></div>
+Hệ nội tiết ở người
+Hệ nội tiết – Wikipedia tiếng Việt
+https://wayground.com/join?gc=36630571&source=liveDashboard
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANATOMYVERSE - Hệ nội tiết</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #050b18;
+      font-family: Arial, sans-serif;
+    }
+
+    /* MÔ HÌNH 3D */
+    .model {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* TÊN DỰ ÁN */
+    .brand {
+      position: fixed;
+      top: 25px;
+      left: 30px;
+      z-index: 10;
+      color: white;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 10px #000;
+    }
+
+    /* CÁC NÚT TÀI NGUYÊN */
+    .resource {
+      position: fixed;
+      bottom: 35px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+      transition: transform 0.25s ease;
+      z-index: 10;
+    }
+
+    .resource:hover {
+      transform: scale(1.12);
+    }
+
+    .resource img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+    }
+
+    /* WAYGROUND - GÓC TRÁI */
+    .wayground {
+      left: 65px;
+    }
+
+    .wayground img {
+      width: 48px;
+      height: 48px;
+    }
+
+    /* YOUTUBE - CHÍNH GIỮA */
+    .youtube {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .youtube:hover {
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    .youtube img {
+      width: 43px;
+      height: 43px;
+    }
+
+    /* WIKIPEDIA - GÓC PHẢI */
+    .wikipedia {
+      right: 65px;
+    }
+
+    .wikipedia img {
+      width: 49px;
+      height: 49px;
+    }
+
+    /* GIAO DIỆN ĐIỆN THOẠI */
+    @media (max-width: 600px) {
+      .brand {
+        top: 18px;
+        left: 18px;
+        font-size: 19px;
+      }
+
+      .resource {
+        width: 58px;
+        height: 58px;
+        bottom: 25px;
+      }
+
+      .wayground {
+        left: 18px;
+      }
+
+      .wayground img {
+        width: 42px;
+        height: 42px;
+      }
+
+      .youtube img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .wikipedia {
+        right: 18px;
+      }
+
+      .resource img {
+        max-width: 42px;
+        max-height: 42px;
+      }
+
+      .wikipedia img {
+        width: 43px;
+        height: 43px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TÊN DỰ ÁN -->
+  <div class="brand">ANATOMYVERSE</div>
+
+  <!-- MÔ HÌNH 3D HỆ NỘI TIẾT -->
+  <iframe
+    class="model"
+    title="Endocrine System"
+    src="https://sketchfab.com/models/de2ac12a709a447c9e8fa52d32029de2/embed"
+    frameborder="0"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    allowfullscreen>
+  </iframe>
+
+  <!-- WAYGROUND -->
+  <a
+    class="resource wayground"
+    href="https://wayground.com/join?gc=36630571&source=liveDashboard"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Wayground - Bài tập tương tác">
+
+    <img
+      src="https://www.google.com/s2/favicons?domain=wayground.com&sz=128"
+      alt="Wayground">
+  </a>
+
+  <!-- YOUTUBE -->
+  <a
+    class="resource youtube"
+    href="https://www.youtube.com/watch?v=Wmq3zY9szfw"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="YouTube - Hệ nội tiết ở người">
+
+    <img
+      src="https://www.google.com/s2/favicons?domain=youtube.com&sz=128"
+      alt="YouTube">
+  </a>
+
+  <!-- WIKIPEDIA -->
+  <a
+    class="resource wikipedia"
+    href="https://vi.wikipedia.org/wiki/H%E1%BB%87_n%E1%BB%99i_ti%E1%BA%BFt"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Wikipedia - Hệ nội tiết">
+
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/8/80/Wikipedia-logo-v2.svg"
+      alt="Wikipedia">
+  </a>
+
+</body>
+</html>
+```
+
