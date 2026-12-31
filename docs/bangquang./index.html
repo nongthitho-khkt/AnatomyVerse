@@ -1,0 +1,154 @@
+<div class="sketchfab-embed-wrapper"> <iframe title="Healthy Bladder (Cross section)" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/05c756d86655449fa977bc925bf26a60/embed"> </iframe> <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;"> <a href="https://sketchfab.com/3d-models/healthy-bladder-cross-section-05c756d86655449fa977bc925bf26a60" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> Healthy Bladder (Cross section) </a> by <a href="https://sketchfab.com/RyougiShiki" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> Shiki </a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a></p></div>
+CẤU TẠO VÀ CHỨC NĂNG CỦA BÀNG QUANG
+Bàng quang – Wikipedia tiếng Việt
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANATOMYVERSE - Bàng quang</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050b18;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.brand {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    z-index: 10;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+.viewer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.viewer iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.resource {
+    position: absolute;
+    z-index: 20;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.resource:hover {
+    transform: scale(1.15);
+}
+
+/* YOUTUBE */
+.youtube {
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    background: #ff0000;
+}
+
+.youtube:hover {
+    transform: translateX(-50%) scale(1.15);
+}
+
+/* WIKIPEDIA */
+.wikipedia {
+    right: 25px;
+    bottom: 30px;
+    background: white;
+}
+
+.resource img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .brand {
+        font-size: 16px;
+        top: 15px;
+        left: 15px;
+    }
+
+    .resource {
+        width: 48px;
+        height: 48px;
+    }
+
+    .resource img {
+        width: 29px;
+        height: 29px;
+    }
+
+    .youtube {
+        bottom: 18px;
+    }
+
+    .wikipedia {
+        right: 15px;
+        bottom: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="brand">ANATOMYVERSE</div>
+
+<!-- MÔ HÌNH 3D BÀNG QUANG -->
+<div class="viewer">
+    <iframe
+        title="Healthy Bladder (Cross section)"
+        src="https://sketchfab.com/models/05c756d86655449fa977bc925bf26a60/embed"
+        allow="autoplay; fullscreen; xr-spatial-tracking"
+        allowfullscreen>
+    </iframe>
+</div>
+
+<!-- YOUTUBE -->
+<a class="resource youtube"
+   href="https://www.youtube.com/watch?v=WvtVQZAZt4Q"
+   target="_blank"
+   title="Cấu tạo và chức năng của bàng quang">
+    <img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=128"
+         alt="YouTube">
+</a>
+
+<!-- WIKIPEDIA -->
+<a class="resource wikipedia"
+   href="https://vi.wikipedia.org/wiki/B%C3%A0ng_quang"
+   target="_blank"
+   title="Bàng quang - Wikipedia">
+    <img src="https://www.google.com/s2/favicons?domain=wikipedia.org&sz=128"
+         alt="Wikipedia">
+</a>
+
+</body>
+</html>
