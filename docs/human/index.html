@@ -21,6 +21,8 @@
       font-family: Arial, sans-serif;
     }
 
+    /* MÔ HÌNH 3D */
+
     .model-container {
       position: fixed;
       inset: 0;
@@ -36,18 +38,22 @@
       display: block;
     }
 
+    /* TÊN TRANG */
+
     .brand {
       position: fixed;
       top: 22px;
       left: 26px;
       z-index: 5;
-      color: white;
+      color: #ffffff;
       font-size: 21px;
       font-weight: 800;
       letter-spacing: 3px;
-      text-shadow: 0 2px 10px #000;
+      text-shadow: 0 2px 10px #000000;
       pointer-events: none;
     }
+
+    /* CÁC BIỂU TƯỢNG HỌC LIỆU */
 
     .resources {
       position: fixed;
@@ -69,16 +75,18 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: white;
-      border: 3px solid rgba(255,255,255,.95);
-      box-shadow: 0 5px 24px rgba(0,0,0,.45);
+      background: #ffffff;
+      border: 3px solid rgba(255,255,255,0.95);
+      box-shadow: 0 5px 24px rgba(0,0,0,0.45);
       text-decoration: none;
       cursor: pointer;
-      transition: transform .25s ease;
+      transition: transform 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .resource:hover {
       transform: translateY(-8px) scale(1.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
     }
 
     .wayground img {
@@ -100,12 +108,14 @@
     .youtube svg {
       width: 48px;
       height: 48px;
+      display: block;
     }
 
     .wikipedia img {
       width: 60px;
       height: 60px;
       object-fit: contain;
+      display: block;
     }
 
     /* CỬA SỔ WAYGROUND */
@@ -115,7 +125,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0,0,0,.82);
+      background: rgba(0,0,0,0.82);
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -128,12 +138,12 @@
     .quiz-box {
       width: min(100%, 1100px);
       height: min(90vh, 760px);
-      background: white;
+      background: #ffffff;
       border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 15px 50px rgba(0,0,0,.6);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.6);
     }
 
     .quiz-header {
@@ -164,10 +174,15 @@
       white-space: nowrap;
     }
 
+    .quiz-actions a:hover {
+      text-decoration: underline;
+    }
+
     .close-quiz {
+      color: white;
+      font-size: 14px;
       border: none;
       background: #e53935;
-      color: white;
       border-radius: 7px;
       padding: 8px 13px;
       cursor: pointer;
@@ -181,7 +196,10 @@
       background: white;
     }
 
+    /* GIAO DIỆN ĐIỆN THOẠI */
+
     @media (max-width: 600px) {
+
       .brand {
         top: 14px;
         left: 14px;
@@ -232,7 +250,21 @@
       .quiz-header strong {
         font-size: 12px;
       }
+
+      .quiz-actions {
+        gap: 7px;
+      }
+
+      .quiz-actions a {
+        font-size: 12px;
+      }
+
+      .close-quiz {
+        padding: 7px 9px;
+        font-size: 12px;
+      }
     }
+
   </style>
 </head>
 
@@ -241,12 +273,14 @@
   <!-- MÔ HÌNH 3D CƠ THỂ NGƯỜI -->
 
   <div class="model-container">
+
     <iframe
       title="Animated Full Human Body Anatomy"
       src="https://sketchfab.com/models/9b0b079953b840bc9a13f524b60041e4/embed"
       allow="autoplay; fullscreen; xr-spatial-tracking"
       allowfullscreen>
     </iframe>
+
   </div>
 
   <!-- TÊN TRANG -->
@@ -255,7 +289,7 @@
     ANATOMYVERSE
   </div>
 
-  <!-- CÁC BIỂU TƯỢNG HỌC LIỆU -->
+  <!-- BA BIỂU TƯỢNG HỌC LIỆU -->
 
   <div class="resources">
 
@@ -270,6 +304,7 @@
       <img
         src="https://www.google.com/s2/favicons?domain=wayground.com&sz=128"
         alt="Wayground">
+
     </button>
 
     <!-- YOUTUBE -->
@@ -281,12 +316,16 @@
       rel="noopener noreferrer"
       aria-label="YouTube">
 
-      <svg viewBox="0 0 24 24">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+
         <path fill="#FF0033"
           d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/>
+
         <path fill="#FFFFFF"
           d="m9.6 15.4 6.2-3.4-6.2-3.4z"/>
+
       </svg>
+
     </a>
 
     <!-- WIKIPEDIA -->
@@ -301,6 +340,7 @@
       <img
         src="https://upload.wikimedia.org/wikipedia/commons/8/80/Wikipedia-logo-v2.svg"
         alt="Wikipedia">
+
     </a>
 
   </div>
@@ -314,39 +354,64 @@
 
     <div class="quiz-box">
 
+      <!-- THANH TIÊU ĐỀ -->
+
       <div class="quiz-header">
 
-        <strong>🎮 BÀI TẬP: KHÁI QUÁT VỀ CƠ THỂ NGƯỜI</strong>
+        <strong>
+          🎮 BÀI TẬP: KHÁI QUÁT VỀ CƠ THỂ NGƯỜI
+        </strong>
 
         <div class="quiz-actions">
 
+          <!-- MỞ BÀI TẬP Ở TAB MỚI -->
+
           <a
-            href="https://wayground.com/embed/quiz/6b371102873926093e54a653"
+            href="https://wayground.com/embed/quiz/6b3721ea9fcfef11983ac4cc"
             target="_blank"
             rel="noopener noreferrer">
+
             Mở riêng ↗
+
           </a>
+
+          <!-- NÚT ĐÓNG -->
 
           <button
             class="close-quiz"
             onclick="closeQuiz()">
+
             ✕ Đóng
+
           </button>
 
         </div>
+
       </div>
+
+      <!-- KHUNG NHÚNG WAYGROUND -->
 
       <iframe
         class="quiz-frame"
         id="quizFrame"
         title="Bài tập Wayground"
         allow="fullscreen">
+
       </iframe>
 
     </div>
+
   </div>
 
+  <!-- JAVASCRIPT -->
+
   <script>
+
+    // ĐƯỜNG LINK WAYGROUND MỚI
+
+    const waygroundURL =
+      "https://wayground.com/embed/quiz/6b3721ea9fcfef11983ac4cc";
+
 
     // MỞ BÀI TẬP
 
@@ -359,14 +424,13 @@
         document.getElementById("quizFrame");
 
       if (!frame.getAttribute("src")) {
-
-        frame.src =
-          "https://wayground.com/embed/quiz/6b371102873926093e54a653";
-
+        frame.src = waygroundURL;
       }
 
       overlay.classList.add("active");
+
     }
+
 
     // ĐÓNG BÀI TẬP
 
@@ -377,7 +441,8 @@
 
     }
 
-    // NHẤN RA NGOÀI ĐỂ ĐÓNG
+
+    // NHẤN RA NGOÀI CỬA SỔ ĐỂ ĐÓNG
 
     function closeQuizOutside(event) {
 
@@ -386,6 +451,7 @@
       }
 
     }
+
 
     // NHẤN ESC ĐỂ ĐÓNG
 
