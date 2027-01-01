@@ -1,220 +1,384 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANATOMYVERSE - HUMAN BODY</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANATOMYVERSE</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #050b18;
-      font-family: Arial, sans-serif;
-    }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #050b16;
+  color: white;
+}
 
-    /* MÔ HÌNH 3D TOÀN MÀN HÌNH */
-    .model-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #050b18;
-    }
+/* TIÊU ĐỀ */
+.anatomy-title {
+  position: absolute;
+  z-index: 5;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(22px, 4vw, 38px);
+  font-weight: bold;
+  letter-spacing: 5px;
+  color: white;
+  text-shadow: 0 0 15px #00cfff;
+  white-space: nowrap;
+}
 
-    .model-container iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
+/* MÔ HÌNH 3D */
+.model-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
 
-    /* TÊN ANATOMYVERSE */
-    .brand {
-      position: fixed;
-      top: 22px;
-      left: 26px;
-      z-index: 5;
-      color: #ffffff;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-shadow: 0 2px 10px #000000;
-      pointer-events: none;
-    }
+/* BA NÚT CÔNG CỤ */
+.bottom-menu {
+  position: fixed;
+  z-index: 10;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+}
 
-    /* THANH CHỨA BA BIỂU TƯỢNG */
-    .resources {
-      position: fixed;
-      z-index: 10;
-      left: 0;
-      bottom: 30px;
-      width: 100%;
-      height: 82px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 35px;
-    }
+.menu-button {
+  width: 72px;
+  height: 72px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s;
+}
 
-    /* NÚT LOGO CHUNG */
-    .resource {
-      width: 72px;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid rgba(255,255,255,0.95);
-      box-shadow: 0 5px 24px rgba(0,0,0,0.45);
-      text-decoration: none;
-      transition: transform 0.25s ease,
-                  box-shadow 0.25s ease;
-    }
+.menu-button:hover {
+  transform: translateY(-7px) scale(1.08);
+  box-shadow: 0 0 18px #00cfff;
+}
 
-    .resource:hover {
-      transform: translateY(-8px) scale(1.1);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
-    }
+/* KÍCH THƯỚC BIỂU TƯỢNG */
+.wayground-icon {
+  width: 50px;
+  height: 50px;
+}
 
-    /* WAYGROUND - GÓC TRÁI */
-    .wayground img {
-      width: 50px;
-      height: 50px;
-      object-fit: contain;
-    }
+.youtube-icon {
+  width: 48px;
+  height: 48px;
+}
 
-    /* YOUTUBE - CHÍNH GIỮA */
-    .youtube {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-    }
+.wikipedia-icon {
+  width: 60px;
+  height: 60px;
+}
 
-    .youtube svg {
-      width: 48px;
-      height: 48px;
-      display: block;
-    }
+/* CỬA SỔ WAYGROUND */
+.quiz-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0,0,0,0.85);
+}
 
-    .youtube:hover {
-      transform: translateX(-50%) translateY(-8px) scale(1.1);
-    }
+.quiz-overlay.active {
+  display: flex;
+}
 
-    /* WIKIPEDIA - GÓC PHẢI */
-    .wikipedia img {
-      width: 60px;
-      height: 60px;
-      object-fit: contain;
-      display: block;
-    }
+.quiz-panel {
+  width: min(100%, 1050px);
+  height: min(90vh, 760px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #00cfff;
+  border-radius: 16px;
+  background: #081525;
+  box-shadow: 0 0 30px rgba(0,200,255,0.3);
+}
 
-    /* ĐIỆN THOẠI */
-    @media (max-width: 600px) {
-      .brand {
-        top: 14px;
-        left: 14px;
-        font-size: 16px;
-        letter-spacing: 2px;
-      }
+.quiz-header {
+  min-height: 58px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #10263c;
+}
 
-      .resources {
-        bottom: 18px;
-        height: 62px;
-        padding: 0 12px;
-      }
+.quiz-header h2 {
+  font-size: 16px;
+}
 
-      .resource {
-        width: 55px;
-        height: 55px;
-      }
+.quiz-actions {
+  display: flex;
+  gap: 8px;
+}
 
-      .wayground img {
-        width: 39px;
-        height: 39px;
-      }
+.quiz-actions a,
+.quiz-actions button {
+  padding: 9px 13px;
+  border: 1px solid #00cfff;
+  border-radius: 8px;
+  color: white;
+  background: #06456a;
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
 
-      .youtube svg {
-        width: 38px;
-        height: 38px;
-      }
+.quiz-actions a:hover,
+.quiz-actions button:hover {
+  background: #0879a8;
+}
 
-      .wikipedia img {
-        width: 47px;
-        height: 47px;
-      }
-    }
-  </style>
+.quiz-frame {
+  width: 100%;
+  flex: 1;
+  border: none;
+  background: white;
+}
+
+/* GIAO DIỆN ĐIỆN THOẠI */
+@media (max-width: 600px) {
+  .bottom-menu {
+    bottom: 18px;
+    padding: 0 15px;
+  }
+
+  .menu-button {
+    width: 55px;
+    height: 55px;
+  }
+
+  .wayground-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .youtube-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .wikipedia-icon {
+    width: 47px;
+    height: 47px;
+  }
+
+  .quiz-header h2 {
+    font-size: 12px;
+  }
+
+  .quiz-actions a,
+  .quiz-actions button {
+    padding: 8px;
+    font-size: 11px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- MÔ HÌNH 3D CƠ THỂ NGƯỜI -->
-  <div class="model-container">
+<!-- TIÊU ĐỀ -->
+<div class="anatomy-title">ANATOMYVERSE</div>
+
+<!-- MÔ HÌNH CƠ THỂ NGƯỜI -->
+<iframe
+  class="model-frame"
+  title="Mô hình giải phẫu cơ thể người"
+  src="https://sketchfab.com/models/9b0b079953b840bc9a13f524b60041e4/embed"
+  allow="autoplay; fullscreen; xr-spatial-tracking"
+  allowfullscreen>
+</iframe>
+
+<!-- THANH BA BIỂU TƯỢNG -->
+<div class="bottom-menu">
+
+  <!-- WAYGROUND: BIỂU TƯỢNG HỒNG BA CÁNH -->
+  <button
+    class="menu-button"
+    type="button"
+    title="Bài tập Wayground"
+    aria-label="Mở bài tập Wayground"
+    onclick="openQuiz()">
+
+    <svg class="wayground-icon"
+         viewBox="0 0 100 100"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <path
+        d="M50 48 C38 35 24 13 37 7
+        C49 1 57 17 57 29
+        C57 39 53 45 50 48Z"
+        fill="#F02D83"/>
+
+      <path
+        d="M50 48 C63 39 88 30 94 43
+        C100 56 80 65 68 63
+        C58 61 53 54 50 48Z"
+        fill="#F02D83"/>
+
+      <path
+        d="M50 48 C48 64 43 91 28 91
+        C13 91 14 69 22 59
+        C29 50 41 47 50 48Z"
+        fill="#F02D83"/>
+
+    </svg>
+  </button>
+
+  <!-- YOUTUBE -->
+  <a
+    class="menu-button"
+    href="https://www.youtube.com/watch?v=1jIPJxmd_Uc"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="YouTube">
+
+    <svg class="youtube-icon"
+         viewBox="0 0 100 100"
+         xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="20" width="90" height="60"
+            rx="18" fill="#FF0000"/>
+      <path d="M42 35 L42 65 L68 50Z"
+            fill="white"/>
+    </svg>
+  </a>
+
+  <!-- WIKIPEDIA -->
+  <a
+    class="menu-button"
+    href="https://vi.wikipedia.org/wiki/C%C6%A1_th%E1%BB%83_ng%C6%B0%E1%BB%9Di"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Wikipedia">
+
+    <svg class="wikipedia-icon"
+         viewBox="0 0 100 100"
+         xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46"
+              fill="white" stroke="#333" stroke-width="2"/>
+      <text x="50" y="68"
+            text-anchor="middle"
+            font-family="Georgia, serif"
+            font-size="62"
+            fill="#333">W</text>
+    </svg>
+  </a>
+
+</div>
+
+<!-- CỬA SỔ BÀI TẬP WAYGROUND -->
+<div class="quiz-overlay" id="quizOverlay">
+
+  <div class="quiz-panel">
+
+    <div class="quiz-header">
+
+      <h2>BÀI TẬP: KHÁI QUÁT VỀ CƠ THỂ NGƯỜI</h2>
+
+      <div class="quiz-actions">
+
+        <a
+          href="https://wayground.com/embed/quiz/6b3721ea9fcfef11983ac4cc"
+          target="_blank"
+          rel="noopener noreferrer">
+          Mở riêng ↗
+        </a>
+
+        <button type="button" onclick="closeQuiz()">
+          Đóng ✕
+        </button>
+
+      </div>
+    </div>
+
     <iframe
-      title="Animated Full Human Body Anatomy"
-      src="https://sketchfab.com/models/9b0b079953b840bc9a13f524b60041e4/embed"
-      allow="autoplay; fullscreen; xr-spatial-tracking"
+      class="quiz-frame"
+      id="quizFrame"
+      title="Bài tập Wayground"
       allowfullscreen>
     </iframe>
-  </div>
-
-  <!-- TÊN TRANG -->
-  <div class="brand">
-    ANATOMYVERSE
-  </div>
-
-  <!-- BA BIỂU TƯỢNG HỌC LIỆU -->
-  <div class="resources">
-
-    <!-- WAYGROUND - BÊN TRÁI -->
-    <a class="resource wayground"
-       href="https://wayground.com/gameplay/admin/activity/classic/6b1028c9317068207f972003"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Wayground">
-
-      <img
-        src="https://www.google.com/s2/favicons?domain=wayground.com&sz=128"
-        alt="Wayground">
-    </a>
-
-    <!-- YOUTUBE - CHÍNH GIỮA -->
-    <a class="resource youtube"
-       href="https://www.youtube.com/watch?v=1jIPJxmd_Uc"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="YouTube">
-
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#FF0033"
-          d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/>
-        <path fill="#FFFFFF"
-          d="m9.6 15.4 6.2-3.4-6.2-3.4z"/>
-      </svg>
-    </a>
-
-    <!-- WIKIPEDIA - BÊN PHẢI -->
-    <a class="resource wikipedia"
-       href="https://vi.wikipedia.org/wiki/C%C6%A1_th%E1%BB%83_ng%C6%B0%E1%BB%9Di"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Wikipedia">
-
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/8/80/Wikipedia-logo-v2.svg"
-        alt="Wikipedia">
-    </a>
 
   </div>
+</div>
+
+<script>
+
+/* ĐƯỜNG DẪN WAYGROUND */
+const waygroundURL =
+  "https://wayground.com/embed/quiz/6b3721ea9fcfef11983ac4cc";
+
+/* MỞ BÀI TẬP */
+function openQuiz() {
+  const overlay = document.getElementById("quizOverlay");
+  const frame = document.getElementById("quizFrame");
+
+  if (!frame.src) {
+    frame.src = waygroundURL;
+  }
+
+  overlay.classList.add("active");
+}
+
+/* ĐÓNG BÀI TẬP */
+function closeQuiz() {
+  const overlay = document.getElementById("quizOverlay");
+  const frame = document.getElementById("quizFrame");
+
+  overlay.classList.remove("active");
+  frame.src = "";
+}
+
+/* NHẤN RA NGOÀI ĐỂ ĐÓNG */
+document.getElementById("quizOverlay").addEventListener(
+  "click",
+  function(event) {
+    if (event.target === this) {
+      closeQuiz();
+    }
+  }
+);
+
+/* NHẤN ESC ĐỂ ĐÓNG */
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeQuiz();
+  }
+});
+
+</script>
 
 </body>
 </html>
