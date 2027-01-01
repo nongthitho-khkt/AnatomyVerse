@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANATOMYVERSE - HUMAN BODY</title>
+  <title>ANATOMYVERSE - Cơ thể người</title>
 
   <style>
     * {
@@ -17,452 +17,289 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #050b18;
       font-family: Arial, sans-serif;
+      background: #050b16;
+      color: white;
     }
 
-    /* MÔ HÌNH 3D */
+    .anatomy-title {
+      position: absolute;
+      z-index: 5;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(22px, 4vw, 38px);
+      font-weight: bold;
+      letter-spacing: 5px;
+      color: #ffffff;
+      text-shadow: 0 0 15px #00cfff;
+      white-space: nowrap;
+    }
 
-    .model-container {
-      position: fixed;
+    .model-frame {
+      position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #050b18;
-    }
-
-    .model-container iframe {
       width: 100%;
       height: 100%;
       border: none;
-      display: block;
     }
 
-    /* TÊN TRANG */
-
-    .brand {
-      position: fixed;
-      top: 22px;
-      left: 26px;
-      z-index: 5;
-      color: #ffffff;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-shadow: 0 2px 10px #000000;
-      pointer-events: none;
-    }
-
-    /* CÁC BIỂU TƯỢNG HỌC LIỆU */
-
-    .resources {
-      position: fixed;
-      z-index: 10;
-      left: 0;
-      bottom: 30px;
-      width: 100%;
-      height: 82px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 35px;
-    }
-
-    .resource {
-      width: 72px;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid rgba(255,255,255,0.95);
-      box-shadow: 0 5px 24px rgba(0,0,0,0.45);
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.25s ease,
-                  box-shadow 0.25s ease;
-    }
-
-    .resource:hover {
-      transform: translateY(-8px) scale(1.1);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
-    }
-
-    .wayground img {
-      width: 50px;
-      height: 50px;
-      object-fit: contain;
-    }
-
-    .youtube {
+    .bottom-menu {
       position: absolute;
+      z-index: 10;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-    }
-
-    .youtube:hover {
-      transform: translateX(-50%) translateY(-8px) scale(1.1);
-    }
-
-    .youtube svg {
-      width: 48px;
-      height: 48px;
-      display: block;
-    }
-
-    .wikipedia img {
-      width: 60px;
-      height: 60px;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* CỬA SỔ WAYGROUND */
-
-    .quiz-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0,0,0,0.82);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      gap: 18px;
+      padding: 12px 20px;
+      border: 1px solid rgba(0, 210, 255, 0.5);
+      border-radius: 18px;
+      background: rgba(5, 15, 30, 0.88);
+      backdrop-filter: blur(10px);
+    }
+
+    .menu-button {
+      width: 54px;
+      height: 54px;
+      border: 1px solid rgba(0, 210, 255, 0.5);
+      border-radius: 14px;
+      background: rgba(0, 150, 220, 0.15);
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .menu-button:hover {
+      background: rgba(0, 190, 255, 0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 0 15px #00cfff;
+    }
+
+    .quiz-overlay {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.85);
     }
 
     .quiz-overlay.active {
       display: flex;
     }
 
-    .quiz-box {
-      width: min(100%, 1100px);
+    .quiz-panel {
+      width: min(100%, 1050px);
       height: min(90vh, 760px);
-      background: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+      overflow: hidden;
+      border: 1px solid #00cfff;
+      border-radius: 16px;
+      background: #081525;
+      box-shadow: 0 0 30px rgba(0, 200, 255, 0.3);
     }
 
     .quiz-header {
-      min-height: 55px;
-      background: #142b50;
-      color: white;
+      min-height: 58px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 18px;
       gap: 10px;
+      background: #10263c;
     }
 
-    .quiz-header strong {
+    .quiz-header h2 {
       font-size: 16px;
     }
 
     .quiz-actions {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      gap: 8px;
     }
 
-    .quiz-actions a {
+    .quiz-actions a,
+    .quiz-actions button {
+      padding: 9px 13px;
+      border: 1px solid #00cfff;
+      border-radius: 8px;
       color: white;
-      font-size: 14px;
+      background: #06456a;
       text-decoration: none;
+      font-size: 13px;
+      cursor: pointer;
       white-space: nowrap;
     }
 
-    .quiz-actions a:hover {
-      text-decoration: underline;
-    }
-
-    .close-quiz {
-      color: white;
-      font-size: 14px;
-      border: none;
-      background: #e53935;
-      border-radius: 7px;
-      padding: 8px 13px;
-      cursor: pointer;
-      font-weight: bold;
+    .quiz-actions a:hover,
+    .quiz-actions button:hover {
+      background: #0879a8;
     }
 
     .quiz-frame {
-      flex: 1;
       width: 100%;
+      flex: 1;
       border: none;
       background: white;
     }
 
-    /* GIAO DIỆN ĐIỆN THOẠI */
-
     @media (max-width: 600px) {
-
-      .brand {
-        top: 14px;
-        left: 14px;
-        font-size: 16px;
-        letter-spacing: 2px;
+      .bottom-menu {
+        gap: 12px;
+        bottom: 12px;
       }
 
-      .resources {
-        bottom: 18px;
-        height: 62px;
-        padding: 0 12px;
+      .menu-button {
+        width: 48px;
+        height: 48px;
       }
 
-      .resource {
-        width: 55px;
-        height: 55px;
-      }
-
-      .wayground img {
-        width: 39px;
-        height: 39px;
-      }
-
-      .youtube svg {
-        width: 38px;
-        height: 38px;
-      }
-
-      .wikipedia img {
-        width: 47px;
-        height: 47px;
-      }
-
-      .quiz-overlay {
-        padding: 7px;
-      }
-
-      .quiz-box {
-        width: 100%;
-        height: 94vh;
-        border-radius: 10px;
-      }
-
-      .quiz-header {
-        padding: 9px;
-      }
-
-      .quiz-header strong {
+      .quiz-header h2 {
         font-size: 12px;
       }
 
-      .quiz-actions {
-        gap: 7px;
-      }
-
-      .quiz-actions a {
-        font-size: 12px;
-      }
-
-      .close-quiz {
-        padding: 7px 9px;
-        font-size: 12px;
+      .quiz-actions a,
+      .quiz-actions button {
+        padding: 8px;
+        font-size: 11px;
       }
     }
-
   </style>
 </head>
 
 <body>
 
+  <div class="anatomy-title">ANATOMYVERSE</div>
+
   <!-- MÔ HÌNH 3D CƠ THỂ NGƯỜI -->
+  <iframe
+    class="model-frame"
+    title="Mô hình giải phẫu cơ thể người"
+    src="https://sketchfab.com/models/9b0b079953b840bc9a13f524b60041e4/embed"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    allowfullscreen>
+  </iframe>
 
-  <div class="model-container">
-
-    <iframe
-      title="Animated Full Human Body Anatomy"
-      src="https://sketchfab.com/models/9b0b079953b840bc9a13f524b60041e4/embed"
-      allow="autoplay; fullscreen; xr-spatial-tracking"
-      allowfullscreen>
-    </iframe>
-
-  </div>
-
-  <!-- TÊN TRANG -->
-
-  <div class="brand">
-    ANATOMYVERSE
-  </div>
-
-  <!-- BA BIỂU TƯỢNG HỌC LIỆU -->
-
-  <div class="resources">
-
-    <!-- WAYGROUND -->
+  <!-- THANH BIỂU TƯỢNG PHÍA DƯỚI -->
+  <div class="bottom-menu">
 
     <button
-      class="resource wayground"
-      onclick="openQuiz()"
-      aria-label="Mở bài tập Wayground"
-      title="Bài tập Wayground">
-
-      <img
-        src="https://www.google.com/s2/favicons?domain=wayground.com&sz=128"
-        alt="Wayground">
-
+      class="menu-button"
+      type="button"
+      title="Mở bài tập Wayground"
+      onclick="openQuiz()">
+      📝
     </button>
 
-    <!-- YOUTUBE -->
-
     <a
-      class="resource youtube"
+      class="menu-button"
       href="https://www.youtube.com/watch?v=1jIPJxmd_Uc"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="YouTube">
-
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-
-        <path fill="#FF0033"
-          d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/>
-
-        <path fill="#FFFFFF"
-          d="m9.6 15.4 6.2-3.4-6.2-3.4z"/>
-
-      </svg>
-
+      title="YouTube">
+      ▶
     </a>
 
-    <!-- WIKIPEDIA -->
-
     <a
-      class="resource wikipedia"
+      class="menu-button"
       href="https://vi.wikipedia.org/wiki/C%C6%A1_th%E1%BB%83_ng%C6%B0%E1%BB%9Di"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Wikipedia">
-
-      <img
-        src="https://upload.wikimedia.org/wikipedia/commons/8/80/Wikipedia-logo-v2.svg"
-        alt="Wikipedia">
-
+      title="Wikipedia">
+      W
     </a>
 
   </div>
 
   <!-- CỬA SỔ BÀI TẬP WAYGROUND -->
+  <div class="quiz-overlay" id="quizOverlay">
 
-  <div
-    class="quiz-overlay"
-    id="quizOverlay"
-    onclick="closeQuizOutside(event)">
-
-    <div class="quiz-box">
-
-      <!-- THANH TIÊU ĐỀ -->
+    <div class="quiz-panel">
 
       <div class="quiz-header">
 
-        <strong>
-          🎮 BÀI TẬP: KHÁI QUÁT VỀ CƠ THỂ NGƯỜI
-        </strong>
+        <h2>BÀI TẬP: KHÁI QUÁT VỀ CƠ THỂ NGƯỜI</h2>
 
         <div class="quiz-actions">
-
-          <!-- MỞ BÀI TẬP Ở TAB MỚI -->
 
           <a
             href="https://wayground.com/embed/quiz/6b3721ea9fcfef11983ac4cc"
             target="_blank"
             rel="noopener noreferrer">
-
             Mở riêng ↗
-
           </a>
 
-          <!-- NÚT ĐÓNG -->
-
-          <button
-            class="close-quiz"
-            onclick="closeQuiz()">
-
-            ✕ Đóng
-
+          <button type="button" onclick="closeQuiz()">
+            Đóng ✕
           </button>
 
         </div>
 
       </div>
 
-      <!-- KHUNG NHÚNG WAYGROUND -->
-
       <iframe
         class="quiz-frame"
         id="quizFrame"
         title="Bài tập Wayground"
-        allow="fullscreen">
-
+        allowfullscreen>
       </iframe>
 
     </div>
-
   </div>
 
-  <!-- JAVASCRIPT -->
-
   <script>
-
-    // ĐƯỜNG LINK WAYGROUND MỚI
-
+    // ĐƯỜNG DẪN WAYGROUND CHÍNH XÁC
     const waygroundURL =
       "https://wayground.com/embed/quiz/6b3721ea9fcfef11983ac4cc";
 
-
     // MỞ BÀI TẬP
-
     function openQuiz() {
+      const overlay = document.getElementById("quizOverlay");
+      const frame = document.getElementById("quizFrame");
 
-      const overlay =
-        document.getElementById("quizOverlay");
-
-      const frame =
-        document.getElementById("quizFrame");
-
-      if (!frame.getAttribute("src")) {
+      if (!frame.src) {
         frame.src = waygroundURL;
       }
 
       overlay.classList.add("active");
-
     }
-
 
     // ĐÓNG BÀI TẬP
-
     function closeQuiz() {
+      const overlay = document.getElementById("quizOverlay");
+      const frame = document.getElementById("quizFrame");
 
-      document.getElementById("quizOverlay")
-        .classList.remove("active");
-
+      overlay.classList.remove("active");
+      frame.src = "";
     }
 
-
-    // NHẤN RA NGOÀI CỬA SỔ ĐỂ ĐÓNG
-
-    function closeQuizOutside(event) {
-
-      if (event.target.id === "quizOverlay") {
-        closeQuiz();
+    // NHẤN RA NGOÀI ĐỂ ĐÓNG
+    document.getElementById("quizOverlay").addEventListener(
+      "click",
+      function(event) {
+        if (event.target === this) {
+          closeQuiz();
+        }
       }
-
-    }
-
+    );
 
     // NHẤN ESC ĐỂ ĐÓNG
-
     document.addEventListener("keydown", function(event) {
-
       if (event.key === "Escape") {
         closeQuiz();
       }
-
     });
-
   </script>
 
 </body>
